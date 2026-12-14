@@ -261,6 +261,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .month li.hot i{background:var(--rose);opacity:1}
 .month li.mine{font-weight:600}
 .month li.mine i{background:var(--accent);opacity:1}
+.au-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.au-row .muted{display:block;font-size:13px;line-height:1.4}.au-row .btn{flex:none}
+.au-last{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;color:var(--muted)}.au-last svg{color:var(--accent);flex:none;margin-top:2px}
+.au-log{display:flex;flex-direction:column;gap:10px}.au-e{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px}.au-e.off{opacity:.55}.au-e .muted{display:block;font-size:12.5px}.au-e ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.autobar .icon-btn{flex:none}
+.au-x{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 0;border-top:1px solid var(--line)}.au-x b{display:flex;gap:6px;align-items:center}.au-x .muted{font-size:13px}
 .note{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:14px}
 .note>svg{color:var(--accent);margin-top:2px}
 .sec-h h2{font-size:24px}
@@ -627,6 +632,7 @@ body.noscroll{overflow:hidden}
 
   <section class="view" id="v-plan" aria-label="Mon plan">
     <div class="next newdocs" id="newDocs" hidden></div>
+    <div class="next autobar" id="autoBar" hidden></div>
     <div id="guideBox"></div>
     <div class="hero">
       <div style="position:relative;z-index:1;min-width:0">
@@ -805,7 +811,7 @@ body.noscroll{overflow:hidden}
   <section class="view" id="v-moi" aria-label="Mon espace" hidden>
     <div class="me-head"><div class="avatar" id="avatar">?</div><div><h2 id="meTitle">Mon espace</h2><p id="meSub"></p></div></div>
     <div class="me-grid">
-      <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="box" id="docsBox"></div><div class="box" id="installBox"></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="box" id="autoBox"></div><div class="box" id="docsBox"></div><div class="box" id="installBox"></div></div>
       <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
         <div class="box">
           <h3><span data-ic="user"></span>Mon profil</h3>
@@ -852,6 +858,7 @@ body.noscroll{overflow:hidden}
 (function(){
 "use strict";
 const IC={
+ refresh:'<path d="M20 11a8 8 0 0 0-14.9-3.5M4 4v4h4M4 13a8 8 0 0 0 14.9 3.5M20 20v-4h-4"/>',
  logo:'<path d="M5 10v9.5M10.5 13.5v6M16 17v2.5" stroke-width="3.6"/><path d="M4.5 4.5l7 2.4 7.5 4.2M15.6 8.9l3.4 2.2-3.7 1.4" stroke-width="2"/>',
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z" fill="currentColor"/>',
  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
@@ -917,7 +924,7 @@ const PASS=47100,PS=.172,PENSION_ENF=6794;
 const TODAY=new Date(),YEAR=TODAY.getFullYear(),MONTH=TODAY.getMonth();
 const DAYS_LEFT=Math.max(0,Math.ceil((new Date(YEAR,11,31,23,59)-TODAY)/864e5));
 const DEC_SEASON=MONTH>=6?YEAR+1:YEAR;
-const APP_VERSION="version 23 du 23/11/2026";
+const APP_VERSION="version 24 du 12/12/2026";
 const ARTIFACT_URL="https://claude.ai/artifact/9wHV1m4TrGNHJLyDjXK2wY";
 const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/ | /g," ")+" €";
 const pct=n=>(Math.round(n*100)/100).toLocaleString("fr-FR")+" %";
@@ -1226,8 +1233,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");
   if(s&&s.p){S.p=Object.assign({},DEFAULT,s.p);S.example=!!s.example;S.done=s.done||{};S.step=s.step||0;S.settings=Object.assign(S.settings,s.settings||{})}
   else{const o=JSON.parse(localStorage.getItem("boussole-v1")||"null");if(o&&o.p&&!o.example){S.p=Object.assign({},DEFAULT,o.p);S.example=false;S.done=o.done||{};S.settings.mode="rapide"}}
 }catch(e){}
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.docs)S.docs=s.docs;if(s&&s.instHidden)S.instHidden=true;if(s){S.gdSeen=s.gdSeen||{};S.gdLast=s.gdLast||null;S.gdNew=s.gdNew||[];S.found=s.found||{};S.classeur=s.classeur||{};S.src=s.src||{};S.confirmed=s.confirmed||null;S.guideHidden=!!s.guideHidden;S.welcomed=!!s.welcomed}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:S.p,example:S.example,done:S.done,step:S.step,settings:S.settings,docs:S.docs||{},instHidden:!!S.instHidden,gdSeen:S.gdSeen||{},gdLast:S.gdLast||null,gdNew:S.gdNew||[],found:S.found||{},classeur:S.classeur||{},src:S.src||{},confirmed:S.confirmed||null,guideHidden:!!S.guideHidden,welcomed:!!S.welcomed}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.docs)S.docs=s.docs;if(s&&s.instHidden)S.instHidden=true;if(s){S.gdSeen=s.gdSeen||{};S.gdLast=s.gdLast||null;S.gdNew=s.gdNew||[];S.found=s.found||{};S.classeur=s.classeur||{};S.src=s.src||{};S.confirmed=s.confirmed||null;S.guideHidden=!!s.guideHidden;S.welcomed=!!s.welcomed;S.journal=s.journal||[];S.lastYear=s.lastYear||0;S.icsAt=s.icsAt||null;S.autoBarHidden=!!s.autoBarHidden}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:S.p,example:S.example,done:S.done,step:S.step,settings:S.settings,docs:S.docs||{},instHidden:!!S.instHidden,gdSeen:S.gdSeen||{},gdLast:S.gdLast||null,gdNew:S.gdNew||[],found:S.found||{},classeur:S.classeur||{},src:S.src||{},confirmed:S.confirmed||null,guideHidden:!!S.guideHidden,welcomed:!!S.welcomed,journal:S.journal||[],lastYear:S.lastYear||0,icsAt:S.icsAt||null,autoBarHidden:!!S.autoBarHidden}))}catch(e){}};
 const mode=()=>S.settings.mode;
 function applyTheme(){const t=S.settings.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t)}
 applyTheme();
@@ -1485,8 +1492,8 @@ const GROUPS=[["annee","Avant le 31 décembre","clock","c-famille"],["libre","D�
 let LAST={out:[],skip:[],base:null,d:null};
 function pillWhen(w){const cls=w.lvl==="urgent"?"urgent":w.lvl==="soon"?"soon":"";return `<span class="pill ${cls}">${ic("clock")}${w.label}${w.grp==="annee"?" · J-"+DAYS_LEFT:""}</span>`}
 const firstSentence=s=>{const m=String(s).match(/^.*?[.!?](\s|$)/);return m?m[0]:s};
-const stOf=id=>{const v=S.done[id];if(!v)return null;if(v===true)return"done";if(v.s==="later"&&v.until&&new Date(v.until)<=new Date())return null;return v.s||null};
-function setSt(id,s){const prev=S.done[id];if(s==="done")S.done[id]=true;else if(s==="later")S.done[id]={s:"later",until:new Date(Date.now()+30*864e5).toISOString()};else if(s==="no")S.done[id]={s:"no"};else delete S.done[id];
+const stOf=id=>{const v=S.done[id];if(!v)return null;if(v===true)return"done";if(v.s==="done")return v.r&&v.y<YEAR?null:"done";if(v.s==="later"&&v.until&&new Date(v.until)<=new Date())return null;return v.s||null};
+function setSt(id,s){const prev=S.done[id];if(s==="done"){const o=(LAST.out||[]).find(x=>x.id===id),ann=o&&o.when&&(o.when.grp==="annee"||o.when.grp==="decl");S.done[id]=ann?{s:"done",y:YEAR,r:1}:true}else if(s==="later")S.done[id]={s:"later",until:new Date(Date.now()+30*864e5).toISOString()};else if(s==="no")S.done[id]={s:"no"};else delete S.done[id];
   S.open=null;update();const msg={done:"Bravo, c'est fait !",later:"Mise de côté : elle reviendra dans 30 jours",no:"Masquée : elle ne te sera plus proposée"}[s];
   if(msg)toast(msg,()=>{if(prev===undefined)delete S.done[id];else S.done[id]=prev;update()})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;e.preventDefault();e.stopPropagation();const [id,st]=b.dataset.st.split("|");setSt(id,st==="reset"?null:st)},true);
@@ -1517,7 +1524,7 @@ function cardHTML(o){
 }
 const sorter=(a,b)=>{const g={annee:0,libre:1,decl:2};const ga=g[a.when.grp]??1,gb=g[b.when.grp]??1;if(ga!==gb)return ga-gb;return (typeof b.gain==="number"?b.gain:-1)-(typeof a.gain==="number"?a.gain:-1)};
 function update(){
-  const d=derive(S.p,mode()),base=calc(d),r=rules(d,base,mode(),S.p),out=r.out,skip=r.skip;LAST={out,skip,base,d};
+  const d=derive(S.p,mode()),base=calc(d),r=rules(d,base,mode(),S.p),out=r.out,skip=r.skip;LAST={out,skip,base,d};autoYear(out);renderAuto();
   const todo=out.filter(o=>!stOf(o.id)),hid=out.filter(o=>stOf(o.id)),isNum=o=>typeof o.gain==="number";
   const annual=todo.filter(isNum).reduce((s,o)=>s+o.gain,0),taxPart=todo.filter(o=>isNum(o)&&!o.money).reduce((s,o)=>s+o.gain,0);
   const doneGain=out.filter(o=>isNum(o)&&stOf(o.id)==="done").reduce((s,o)=>s+o.gain,0);
@@ -1605,7 +1612,7 @@ const isStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matc
 const guessOS=()=>{const u=navigator.userAgent||"";return /iPhone|iPad|iPod/i.test(u)?"ios":/Android/i.test(u)?"android":"pc"};
 const appUrl=()=>window.BOUSSOLE_PWA?location.href.split("#")[0]:ARTIFACT_URL;
 function renderMe(){
-  if(currentView()!=="moi")return;
+  if(currentView()!=="moi")return;renderAuto();
   const s=S.settings,name=(s.prenom||"").trim();
   $("avatar").textContent=name?name[0].toUpperCase():"?";$("meTitle").textContent=name||"Mon espace";
   const n=Object.keys(S.done).filter(k=>stOf(k)==="done").length;
@@ -2005,7 +2012,9 @@ async function gdWatch(){if(!window.BOUSSOLE_PWA||GD.state!=="idle"&&GD.state!==
     for(const f of fresh.slice(0,15)){try{const r=await gdApi("files/"+f.id+"?alt=media");f.file=new File([await r.blob()],f.name,{type:"application/pdf"});f.lines=await pdfLines(f.file);gdClassify(f)}catch(e){f.cat="out"}
       S.gdSeen=S.gdSeen||{};S.gdSeen[f.id]=1}
     classeurAdd(fresh.filter(f=>f.cat));const mine=fresh.filter(f=>f.cat==="perso");
-    if(mine.length){S.gdNew=(S.gdNew||[]).concat(mine.map(f=>({id:f.id,name:f.name,type:f.type,date:f.date})));GD.pending=(GD.pending||[]).concat(mine)}
+    let rest=mine;if(mine.length&&autoOn()){try{mine.forEach(f=>{f.key=docKey(f)});const r=autoApply(mine);rest=r.held;
+        if(r.n)toast("Pilote automatique : "+r.n+" chiffre"+(r.n>1?"s":"")+" mis à jour d'après "+r.docs[0]+(r.docs.length>1?" et "+(r.docs.length-1)+" autre"+(r.docs.length>2?"s":""):""),()=>autoUndo(0))}catch(e){rest=mine}}
+    if(rest.length){S.gdNew=(S.gdNew||[]).concat(rest.map(f=>({id:f.id,name:f.name,type:f.type,date:f.date,why:f.why||""})));GD.pending=(GD.pending||[]).concat(rest)}
     const cca=Math.max(0,...fresh.filter(f=>f.cca).map(f=>f.cca));if(cca>0)S.p.sciCCA=cca;
     S.gdLast=new Date().toISOString();save();update()}catch(e){}}
 function gdUseNew(){if(!(GD.pending||[]).length){location.hash="#importer";gdConnect();return}
@@ -2091,6 +2100,100 @@ function renderGd(){const box=$("gdBox");if(!box)return;if(GD.state==="auth"&&!G
 const GD_LOGO='<svg viewBox="0 0 87.3 78" width="28" height="25" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>';
 $("gdBox").addEventListener("click",e=>{if(e.target.closest("#gdOff")){gdDisconnect();return}if(e.target.closest("#gdGo"))gdConnect();else if(e.target.closest("#gdRead"))gdRead()});
 $("gdBox").addEventListener("change",e=>{const id=e.target.dataset.gd;if(id){const f=GD.found.find(x=>x.id===id);f.on=e.target.checked;renderGd()}});
+
+/* ===== Pilote automatique : l'appli travaille toute seule ===== */
+const autoOn=()=>S.settings.auto!==false;
+const ICS_URL="https://crbntheo-png.github.io/boussole-fiscale/rappels.ics";
+const GCAL_SUB="https://calendar.google.com/calendar/render?cid="+encodeURIComponent("webcal://crbntheo-png.github.io/boussole-fiscale/rappels.ics");
+const WEBCAL="webcal://crbntheo-png.github.io/boussole-fiscale/rappels.ics";
+const jv=v=>JSON.stringify(v===undefined?null:v);
+/* applique toute seule les chiffres des nouveaux documents, avec des garde-fous :
+   - jamais par-dessus un chiffre que tu as tapé toi-même
+   - jamais un chiffre 3 fois plus grand ou plus petit que l'ancien (erreur de lecture probable)
+   - jamais une fiche de paie plus ancienne que celle déjà utilisée
+   Dans ces cas, le document reste proposé dans le bandeau "Nouveau dans ton Drive". */
+function autoApply(files){
+  const ord={avis:0,decl:1,ifu:2,tf:3,pret:4,plac:5,paie:6};
+  files=files.slice().sort((a,b)=>((ord[a.type]??3)-(ord[b.type]??3))||((a.key||0)-(b.key||0)));
+  let p=S.example?Object.assign(JSON.parse(JSON.stringify(DEFAULT)),{sciCCA:S.p.sciCCA,sci:S.p.sci}):JSON.parse(JSON.stringify(S.p));
+  p.placements=p.placements||[];p.credits=p.credits||[];p.biens=p.biens||[];
+  const orig=JSON.parse(JSON.stringify(p)),src0=Object.assign({},S.src||{}),ch=[],held=[],used=[];
+  for(const f of files){
+    if(!f.lines){held.push(f);continue}
+    const d={id:nid(),file:f.file,name:f.name,lines:f.lines,status:"ok",type:f.type==="inconnu"?detectType(f.lines):f.type,target:f.target||null};
+    if(d.type==="paie"&&!d.target)d.target="1";
+    if(!d.type||d.type==="inconnu"){held.push(f);continue}
+    extract(d);if(!d.fields||!d.fields.some(x=>x.on)){held.push(f);continue}
+    if(d.type==="paie"){const kk=docKey({lines:d.lines,name:d.name,date:f.date||new Date().toISOString(),type:"paie"}),ks=(S.found&&S.found.paieKeys)||[];
+      if(ks.length&&kk<Math.max(...ks)){used.push({f,d,skip:"Plus ancienne que ta fiche actuelle"});continue}d.kk=kk}
+    const bef=JSON.parse(JSON.stringify(p)),c={},labs={};let bad="";
+    d.fields.forEach(fl=>{if(!fl.on)return;const b1=JSON.parse(JSON.stringify(p));fl.apply(p,fl.unit==="flag"?fl.v:num(fl.v),c);Object.keys(p).forEach(k=>{if(jv(p[k])!==jv(b1[k]))labs[k]=fl.label})});
+    if(d.finish)d.finish(p,c);
+    /* l'avis d'impôt parle de l'an dernier : il ne remplace pas un salaire déjà connu (fiche de paie plus récente) */
+    if(d.type==="avis")["sal1","sal2"].forEach(k=>{if(+bef[k]>0&&!S.example&&jv(p[k])!==jv(bef[k]))p[k]=bef[k]});
+    const keys=Object.keys(p).filter(k=>jv(p[k])!==jv(bef[k]));
+    for(const k of keys){
+      if(src0[k]==="Saisi par toi"&&!S.example){bad="Tu avais tapé toi-même un autre chiffre";break}
+      const a=p[k],b=bef[k];if(typeof a==="number"&&typeof b==="number"&&a>0&&b>0&&(a>b*3||a<b/3)){bad="Chiffre très différent de l'ancien : à vérifier";break}}
+    if(bad||!keys.length){p=bef;if(bad){f.why=bad;held.push(f)}continue}
+    keys.forEach(k=>{if(!ch.some(x=>x.k===k))ch.push({k,l:labs[k]||k,b:orig[k],sb:src0[k],doc:d.name});S.src=S.src||{};S.src[k]=d.name.replace(/\.pdf$/i,"")+" (lu tout seul)"});
+    used.push({f,d})}
+  if(!ch.length)return {n:0,held};
+  S.p=Object.assign({},DEFAULT,p);S.example=false;S.settings.mode="complet";
+  ch.forEach(x=>x.a=JSON.parse(JSON.stringify(S.p[x.k]===undefined?null:S.p[x.k])));
+  S.docs=S.docs||{};S.found=S.found||{};
+  used.filter(u=>!u.skip).forEach(({d})=>{const k=(DT[d.type]||[])[2];if(k)S.docs[k]=true;S.found[d.type]={name:d.name,at:new Date().toISOString()};
+    if(d.kk)S.found.paieKeys=[...new Set([...(S.found.paieKeys||[]),d.kk])]});
+  const docs=[...new Set(ch.map(x=>x.doc))];
+  S.journal=[{at:new Date().toISOString(),docs,ch}].concat(S.journal||[]).slice(0,30);save();
+  return {n:ch.length,held,docs}}
+function autoUndo(i){const e=(S.journal||[])[i];if(!e||e.undone)return;
+  e.ch.forEach(c=>{if(jv(S.p[c.k])===jv(c.a)){S.p[c.k]=c.b===undefined?DEFAULT[c.k]:c.b;S.src=S.src||{};if(c.sb===undefined)delete S.src[c.k];else S.src[c.k]=c.sb}});
+  e.undone=true;save();update();toast("Annulé : tes anciens chiffres sont revenus")}
+function autoLabelVal(v){if(typeof v==="number")return v>=100?fmt(v):String(v).replace(".",",");if(v===true)return"oui";if(v===false||v==null)return"non";if(Array.isArray(v))return v.length+" ligne"+(v.length>1?"s":"");return esc(String(v))}
+const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function agoTxt(iso){if(!iso)return"jamais";const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<2)return"à l'instant";if(m<60)return"il y a "+m+" min";const h=Math.round(m/60);if(h<24)return"il y a "+h+" h";const j=Math.round(h/24);return j===1?"hier":"il y a "+j+" jours"}
+/* nouvelle année : les actions faites l'an dernier qui reviennent chaque année réapparaissent toutes seules */
+function autoYear(out){let mig=false;
+  out.forEach(o=>{const v=S.done[o.id],ann=o.when&&(o.when.grp==="annee"||o.when.grp==="decl");if(v===true&&ann){S.done[o.id]={s:"done",y:Math.min(YEAR,2026),r:1};mig=true}});
+  const last=S.lastYear||0;if(last!==YEAR){if(last&&last<YEAR){const back=out.filter(o=>{const v=S.done[o.id];return v&&v.s==="done"&&v.r&&v.y<YEAR}).length;
+      if(back)setTimeout(()=>toast("Bonne année ! "+back+" action"+(back>1?"s":"")+" de l'an dernier "+(back>1?"reviennent":"revient")+" dans ton plan pour "+YEAR),1200)}
+    S.lastYear=YEAR;mig=true}
+  if(mig)save()}
+function autoHTML(full){
+  const drive=!!gdRT(),ag=!!S.icsAt,j=(S.journal||[]).filter(e=>!e.undone),last=j[0];
+  const row=(ok,ico,title,txt,btn)=>`<div class="au-row${ok?" ok":""}"><span class="tile ${ok?"c-epargne":"c-famille"}">${ic(ok?"check":ico)}</span><div style="min-width:0;flex:1"><b>${title}</b><span class="muted">${txt}</span></div>${btn||""}</div>`;
+  const driveTxt=IS_IOS?"Sur iPhone, ajoute tes PDF à la main dans l'onglet Documents (Google bloque la connexion durable sur iPhone).":!window.BOUSSOLE_PWA?"Disponible dans l'appli installée.":drive?"Je regarde ton Drive à chaque ouverture et toutes les 30 min. Dernier passage : "+agoTxt(S.gdLast)+".":"Branche ton Drive une fois : ensuite je lis tes nouveaux documents tout seul.";
+  let h=`<h3>${ic("spark")}Pilote automatique</h3><p class="muted" style="margin:0 0 10px">Ce que l'appli fait toute seule, sans que tu touches à rien.</p>`;
+  h+=row(drive,"upload","Lire tes nouveaux documents",driveTxt,drive||IS_IOS||!window.BOUSSOLE_PWA?"":`<a class="btn primary sm" href="#importer" data-auto="drive">Brancher</a>`);
+  h+=row(drive&&autoOn(),"refresh","Mettre à jour tes chiffres",autoOn()?"Quand un document est sûr (à ton nom, plus récent), je remplis tes chiffres et je te préviens. Tu peux toujours annuler.":"Arrêté : je te montre les nouveaux documents, tu valides toi-même.",`<button type="button" class="btn ghost sm" data-auto="toggle">${autoOn()?"Arrêter":"Activer"}</button>`);
+  h+=row(true,"clock","Remettre les actions de chaque année","Le 1er janvier, les actions annuelles déjà faites (PER, dons, déclaration...) reviennent toutes seules dans ton plan.");
+  h+=row(ag,"calendar","Te rappeler les dates importantes",ag?"Ajouté le "+new Date(S.icsAt).toLocaleDateString("fr-FR")+". Ton agenda te préviendra chaque année, même sans ouvrir l'appli.":"Un seul geste : toutes les dates fiscales arrivent dans ton agenda, chaque année.",`<button type="button" class="btn ${ag?"ghost":"primary"} sm" data-sheet="agenda">${ag?"Revoir":"Ajouter"}</button>`);
+  if(full){
+    h+=`<h4 style="margin:16px 0 6px">Ce que l'appli a fait toute seule</h4>`;
+    const all=S.journal||[];
+    h+=all.length?`<div class="au-log">${all.slice(0,8).map((e,i)=>`<div class="au-e${e.undone?" off":""}"><div style="min-width:0;flex:1"><b>${cap1(agoTxt(e.at))} · ${e.ch.length} chiffre${e.ch.length>1?"s":""} mis à jour</b><span class="muted">D'après : ${e.docs.map(esc).join(", ")}</span><ul>${e.ch.slice(0,6).map(c=>`<li>${esc(c.l)} : ${autoLabelVal(c.b)} → <b>${autoLabelVal(c.a)}</b></li>`).join("")}</ul></div>${e.undone?`<span class="muted">Annulé</span>`:`<button type="button" class="btn ghost sm" data-auto-undo="${i}">Annuler</button>`}</div>`).join("")}</div>`:`<p class="muted" style="margin:0">Rien pour l'instant. Dès qu'un nouveau document arrive dans ton Drive, tu verras ici ce que j'en ai fait.</p>`}
+  else if(last&&Date.now()-new Date(last.at)<14*864e5)h+=`<p class="au-last">${ic("check")}<span>${cap1(agoTxt(last.at))} : ${last.ch.length} chiffre${last.ch.length>1?"s":""} mis à jour d'après ${esc(last.docs[0])}. <a href="#moi" data-auto="log">Voir le détail</a></span></p>`;
+  return h}
+function autoBarHTML(){const drive=!!gdRT(),ag=!!S.icsAt,j=(S.journal||[]).filter(e=>!e.undone)[0];
+  if(j&&Date.now()-new Date(j.at)<7*864e5)return `<span class="tile c-epargne">${ic("spark")}</span><div style="min-width:0;flex:1"><span class="eyebrow">Pilote automatique</span><h3>${cap1(agoTxt(j.at))}, j'ai mis à jour ${j.ch.length} chiffre${j.ch.length>1?"s":""} d'après ${esc(j.docs[0])}</h3></div><a class="btn ghost" href="#moi" data-auto="log">Voir</a>`;
+  const todo=(!drive&&window.BOUSSOLE_PWA&&!IS_IOS?1:0)+(ag?0:1);if(!todo||S.autoBarHidden)return "";
+  return `<span class="tile c-famille">${ic("spark")}</span><div style="min-width:0;flex:1"><span class="eyebrow">Rends l'appli autonome</span><h3>${todo} réglage${todo>1?"s":""} de 30 secondes, et l'appli travaille toute seule</h3></div><a class="btn primary" href="#moi" data-auto="log">Régler${ic("arrow")}</a><button type="button" class="icon-btn" data-auto="hidebar" aria-label="Masquer">${ic("x")}</button>`}
+function agendaSheet(){const os=S.installOS||guessOS();
+  return `<p>Ajoute une fois le calendrier "Boussole Fiscale" : toutes les dates fiscales importantes arrivent dans ton agenda, <b>chaque année, toutes seules</b>. Ton téléphone te prévient même si tu n'ouvres pas l'appli.</p>
+  <p class="muted">Dedans : avance des crédits d'impôt (janvier), ouverture et fin de la déclaration (avril à juin), avis d'impôt (été), taxe foncière (octobre), et les rappels de fin d'année pour PER, dons et travaux (décembre).</p>
+  <div class="au-x"><b>${ic("calendar")} Android ou ordinateur (Google Agenda)</b><a class="btn primary" href="${GCAL_SUB}" target="_blank" rel="noopener" data-auto="ics">Ajouter à Google Agenda</a><span class="muted">Google ouvre une page : touche "Ajouter". Sur téléphone, si rien ne s'ouvre, fais-le une fois depuis un ordinateur : ça suit sur ton téléphone.</span></div>
+  <div class="au-x"><b>${ic("calendar")} iPhone (Calendrier Apple)</b><a class="btn${os==="ios"?" primary":""}" href="${WEBCAL}" data-auto="ics">Ajouter au Calendrier</a><span class="muted">Touche "S'abonner", puis "Ajouter".</span></div>
+  <p class="muted">Le calendrier ne contient aucune donnée sur toi : ce sont les mêmes dates pour tout le monde. Pour un rappel d'une action précise de ton plan, utilise le bouton "Me le rappeler" dans l'action.</p>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-auto],[data-auto-undo]");if(!b)return;
+  if(b.dataset.autoUndo!==undefined){autoUndo(+b.dataset.autoUndo);renderAuto();return}
+  const a=b.dataset.auto;
+  if(a==="toggle"){S.settings.auto=!autoOn();save();renderAuto();toast(autoOn()?"Pilote automatique activé":"Pilote automatique arrêté : tu valideras toi-même")}
+  else if(a==="ics"){S.icsAt=new Date().toISOString();save();setTimeout(()=>{renderAuto();update()},300)}
+  else if(a==="hidebar"){S.autoBarHidden=true;save();update()}
+  else if(a==="log"){setTimeout(()=>{const el=$("autoBox");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)}
+  else if(a==="drive"){setTimeout(()=>{const g=$("gdBox");if(g)g.scrollIntoView({behavior:"smooth",block:"start"})},350)}});
+function renderAuto(){const el=$("autoBox");if(el&&currentView()==="moi")el.innerHTML=autoHTML(true);const bar=$("autoBar");if(bar){const h=autoBarHTML();bar.hidden=!h;bar.innerHTML=h}}
 
 /* ===== Mon argent : combien épargner, où, dans quel ordre ===== */
 const r10=v=>Math.max(0,Math.round(v/10)*10);
@@ -2275,7 +2378,7 @@ function glossify(root){if(!root)return;const seen=new Set(),w=document.createTr
     out.forEach(([i,txt,gi])=>{frag.appendChild(document.createTextNode(t.slice(last,i)));const b=document.createElement("button");b.type="button";b.className="gl";b.dataset.gl=gi;b.textContent=txt;frag.appendChild(b);last=i+txt.length});
     frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n)})}
 document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){e.preventDefault();const x=GLOSS[+g.dataset.gl];openSheet(x[1],`<p>${x[2]}</p><button type="button" class="btn" data-sheet="lexique">${ic("list")}Voir tout le lexique</button>`);return}
-  const sh=e.target.closest("[data-sheet]");if(sh){const k=sh.dataset.sheet;if(k==="lexique")openSheet("Lexique : les mots des impôts en clair",`<div class="lex">${GLOSS.map(x=>`<details><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join("")}</div>`);else if(k==="calcul")openSheet("Comment j'ai calculé ton impôt",explainTax());else if(k==="aide")openSheet(...pageHelp());else if(k==="welcome")showWelcome(0);return}
+  const sh=e.target.closest("[data-sheet]");if(sh){const k=sh.dataset.sheet;if(k==="lexique")openSheet("Lexique : les mots des impôts en clair",`<div class="lex">${GLOSS.map(x=>`<details><summary>${x[1]}</summary><p>${x[2]}</p></details>`).join("")}</div>`);else if(k==="calcul")openSheet("Comment j'ai calculé ton impôt",explainTax());else if(k==="aide")openSheet(...pageHelp());else if(k==="welcome")showWelcome(0);else if(k==="agenda")openSheet("Tes rappels dans ton agenda",agendaSheet());return}
   if(e.target.closest("#sheetClose")||e.target.classList.contains("sheet-bg"))closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
 /* --- le calcul de l'impôt, pas à pas, avec tes chiffres --- */

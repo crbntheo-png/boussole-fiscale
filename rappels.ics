@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boussole Fiscale//Rappels//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boussole Fiscale
+X-WR-CALDESC:Les dates fiscales importantes\, chaque année.
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:boussole-0115@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Avance de tes crédits d'impôt
+DESCRIPTION:60 % de tes crédits et réductions d'impôt de l'an dernier 
+ (aide à domicile\, garde d'enfant\, dons) arrivent sur ton compte vers 
+ le 15 janvier.\n\nOuvrir l'appli : https://crbntheo-png.github.io/bousso
+ le-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avance de tes crédits d'impôt
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-0201@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Le bon moment pour épargner
+DESCRIPTION:Début d'année : c'est le meilleur moment pour verser sur to
+ n PER\, ton PEA ou ton assurance vie. Plus tôt tu places\, plus ça rap
+ porte.\n\nOuvrir l'appli : https://crbntheo-png.github.io/boussole-fisca
+ le/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Le bon moment pour épargner
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-0410@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Déclaration de revenus : ouverture
+DESCRIPTION:La déclaration en ligne ouvre vers le 10 avril sur impots.go
+ uv.fr. Ouvre Boussole Fiscale : l'onglet Documents te dit quoi remplir e
+ t dans quelles cases.\n\nOuvrir l'appli : https://crbntheo-png.github.io
+ /boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration de revenus : ouverture
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-0515@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260516
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Déclaration : plus que 2 à 3 semaines
+DESCRIPTION:Les dates limites tombent entre fin mai et début juin selon 
+ ton département. Pense aux cases de ton plan.\n\nOuvrir l'appli : https
+ ://crbntheo-png.github.io/boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration : plus que 2 à 3 semaines
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-0526@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20260526
+DTEND;VALUE=DATE:20260527
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Déclaration : dernière ligne droite
+DESCRIPTION:Dates limites entre fin mai et début juin selon ton départe
+ ment. Si ce n'est pas fait\, c'est maintenant.\n\nOuvrir l'appli : https
+ ://crbntheo-png.github.io/boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration : dernière ligne droite
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-0801@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260802
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Avis d'impôt : vérifie-le
+DESCRIPTION:Ton avis d'impôt est arrivé (espace particulier sur impots.
+ gouv.fr). Vérifie le montant et ajoute-le dans Boussole Fiscale pour me
+ ttre à jour tes chiffres.\n\nOuvrir l'appli : https://crbntheo-png.gith
+ ub.io/boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avis d'impôt : vérifie-le
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-1001@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Taxe foncière dans 15 jours
+DESCRIPTION:Si tu es propriétaire\, la taxe foncière est à payer vers 
+ le 15 octobre (20 octobre si tu paies en ligne).\n\nOuvrir l'appli : htt
+ ps://crbntheo-png.github.io/boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Taxe foncière dans 15 jours
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-1015@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Taxe foncière : date limite
+DESCRIPTION:Dernier jour pour payer la taxe foncière par chèque ou vire
+ ment. En ligne : jusqu'au 20 octobre.\n\nOuvrir l'appli : https://crbnth
+ eo-png.github.io/boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Taxe foncière : date limite
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-1201@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Plus qu'un mois pour réduire ton impôt
+DESCRIPTION:Les versements PER\, les dons et les travaux de location comp
+ tent seulement s'ils sont faits avant le 31 décembre. Ouvre ton plan da
+ ns Boussole Fiscale.\n\nOuvrir l'appli : https://crbntheo-png.github.io/
+ boussole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plus qu'un mois pour réduire ton impôt
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boussole-1220@crbntheo-png.github.io
+DTSTAMP:20261212T080000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+RRULE:FREQ=YEARLY
+SUMMARY:Impôts : Dernière semaine pour ton impôt de l'année
+DESCRIPTION:Avant le 31 décembre : versement PER\, dons aux associations
+ \, travaux payés\, actions en perte vendues. Après\, c'est trop tard p
+ our cette année.\n\nOuvrir l'appli : https://crbntheo-png.github.io/bou
+ ssole-fiscale/
+URL:https://crbntheo-png.github.io/boussole-fiscale/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dernière semaine pour ton impôt de l'année
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
